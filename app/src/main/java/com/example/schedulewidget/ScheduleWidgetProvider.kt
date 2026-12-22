@@ -277,4 +277,3 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
     private fun broadcast(context: Context, code: Int, intent: Intent): PendingIntent =
         PendingIntent.getBroadcast(context, code, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 }
-```[cite: 3]
