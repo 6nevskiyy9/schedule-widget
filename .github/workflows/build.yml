@@ -20,17 +20,28 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Generate Gradle Wrapper
+      - name: Prepare Gradle Wrapper
         run: |
-          if [ ! -f ./gradlew ] || [ ! -f ./gradle/wrapper/gradle-wrapper.jar ]; then
+          mkdir -p gradle/wrapper
+          curl -fsSL https://raw.githubusercontent.com/gradle/gradle/v8.7.0/gradle/wrapper/gradle-wrapper.jar -o gradle/wrapper/gradle-wrapper.jar || true
+          cat <<'EOF' > gradlew
+          #!/usr/bin/env sh
+          exec gradle "$@"
+          EOF
+          if [ ! -s gradle/wrapper/gradle-wrapper.jar ]; then
             curl -fsSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
             unzip -q /tmp/gradle.zip -d /tmp/gradle
-            /tmp/gradle/gradle-8.7/bin/gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon
+            /tmp/gradle/gradle-8.7/bin/gradle wrapper --gradle-version 8.7 --distribution-type bin --no-daemon --init-script /dev/null || true
           fi
           chmod +x ./gradlew
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Run Gradle 8.7 directly if wrapper jar missing
+        run: |
+          if [ ! -d /tmp/gradle/gradle-8.7 ]; then
+            curl -fsSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle.zip
+            unzip -q /tmp/gradle.zip -d /tmp/gradle
+          fi
+          /tmp/gradle/gradle-8.7/bin/gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
