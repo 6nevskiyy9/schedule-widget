@@ -35,7 +35,6 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
         private const val ACTION_SET_DAY = "com.example.schedulewidget.ACTION_SET_DAY"
         private const val ACTION_TOGGLE_SUB = "com.example.schedulewidget.ACTION_TOGGLE_SUB"
         private const val ACTION_SYNC_TODAY = "com.example.schedulewidget.ACTION_SYNC_TODAY"
-
         private const val EXTRA_DAY = "extra_day"
 
         private val DAY_NAME = mapOf(
@@ -104,16 +103,16 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
             val cn = ComponentName(context, ScheduleWidgetProvider::class.java)
             val ids = mgr.getAppWidgetIds(cn)
             if (ids.isNotEmpty()) {
-                val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).apply {
-                    component = cn
-                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
-                }
-                context.sendBroadcast(intent)
+                ScheduleWidgetProvider().renderWidgets(context, mgr, ids)
             }
         }
     }
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        renderWidgets(context, appWidgetManager, appWidgetIds)
+    }
+
+    private fun renderWidgets(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val cal = Calendar.getInstance()
         val jsDay = when (cal.get(Calendar.DAY_OF_WEEK)) {
