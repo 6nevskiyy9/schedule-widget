@@ -103,16 +103,12 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
             val cn = ComponentName(context, ScheduleWidgetProvider::class.java)
             val ids = mgr.getAppWidgetIds(cn)
             if (ids.isNotEmpty()) {
-                ScheduleWidgetProvider().renderWidgets(context, mgr, ids)
+                ScheduleWidgetProvider().onUpdate(context, mgr, ids)
             }
         }
     }
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        renderWidgets(context, appWidgetManager, appWidgetIds)
-    }
-
-    private fun renderWidgets(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val cal = Calendar.getInstance()
         val jsDay = when (cal.get(Calendar.DAY_OF_WEEK)) {
@@ -252,7 +248,7 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
                 appWidgetManager.updateAppWidget(id, views)
             } catch (_: Throwable) {
-                appWidgetManager.updateAppWidget(id, RemoteViews(context.packageName, R.layout.widget_schedule))
+                // Не затираем уже собранный RemoteViews пустым макетом
             }
         }
     }
