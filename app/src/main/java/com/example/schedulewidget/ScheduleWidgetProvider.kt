@@ -86,31 +86,15 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.widget_schedule)
             val dayLabel = DAYS[day]
 
-            views.setTextViewText(R.id.tv_day_badge, dayLabel)
-            views.setTextViewText(R.id.tv_day_title, dayLabel)
-            views.setTextViewText(
-                R.id.tv_status,
-                "Подгр. $sub · ${safeIdx + 1}/${dayLessons.size.coerceAtLeast(1)}"
-            )
-
             if (current != null) {
-                views.setTextViewText(R.id.tv_subject, current.title)
-                views.setTextViewText(R.id.tv_meta, "${current.time} · ${current.room}")
-                val pct = (((safeIdx + 1).toFloat() / dayLessons.size.toFloat()) * 100).toInt()
-                views.setProgressBar(R.id.pb_progress, 100, pct, false)
-            } else {
-                views.setTextViewText(R.id.tv_subject, "Пар нет")
-                views.setTextViewText(R.id.tv_meta, "Свободный день")
-                views.setProgressBar(R.id.pb_progress, 100, 0, false)
-            }
-
-            val dotIds = intArrayOf(R.id.dot_0, R.id.dot_1, R.id.dot_2, R.id.dot_3, R.id.dot_4)
-            for (i in dotIds.indices) {
-                views.setInt(
-                    dotIds[i],
-                    "setBackgroundResource",
-                    if (i == day) R.drawable.dot_active else R.drawable.dot_idle
+                views.setTextViewText(R.id.tv_subject, "$dayLabel · ${current.title}")
+                views.setTextViewText(
+                    R.id.tv_meta,
+                    "Подгр. $sub · ${safeIdx + 1}/${dayLessons.size} · ${current.time} · ${current.room}"
                 )
+            } else {
+                views.setTextViewText(R.id.tv_subject, "$dayLabel · Пар нет")
+                views.setTextViewText(R.id.tv_meta, "Подгр. $sub · Свободный день")
             }
 
             views.setOnClickPendingIntent(
@@ -121,37 +105,10 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
                 })
             )
             views.setOnClickPendingIntent(
-                R.id.btn_prev_day,
+                R.id.tv_meta,
                 pendingBroadcast(context, id * 10 + 2, Intent(context, ScheduleWidgetProvider::class.java).apply {
                     action = ACTION_DAY
-                    putExtra(EXTRA_DELTA, -1)
-                })
-            )
-            views.setOnClickPendingIntent(
-                R.id.btn_next_day,
-                pendingBroadcast(context, id * 10 + 3, Intent(context, ScheduleWidgetProvider::class.java).apply {
-                    action = ACTION_DAY
                     putExtra(EXTRA_DELTA, 1)
-                })
-            )
-            views.setOnClickPendingIntent(
-                R.id.btn_sub_1,
-                pendingBroadcast(context, id * 10 + 4, Intent(context, ScheduleWidgetProvider::class.java).apply {
-                    action = ACTION_SUB
-                    putExtra(EXTRA_SUB, 1)
-                })
-            )
-            views.setOnClickPendingIntent(
-                R.id.btn_sub_2,
-                pendingBroadcast(context, id * 10 + 5, Intent(context, ScheduleWidgetProvider::class.java).apply {
-                    action = ACTION_SUB
-                    putExtra(EXTRA_SUB, 2)
-                })
-            )
-            views.setOnClickPendingIntent(
-                R.id.btn_reset,
-                pendingBroadcast(context, id * 10 + 6, Intent(context, ScheduleWidgetProvider::class.java).apply {
-                    action = ACTION_RESET
                 })
             )
 
