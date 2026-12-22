@@ -1,26 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_card"
-    android:orientation="vertical"
-    android:paddingLeft="14dp"
-    android:paddingTop="12dp"
-    android:paddingRight="14dp"
-    android:paddingBottom="10dp">
+    android:background="@drawable/card_bg"
+    android:padding="12dp">
 
     <LinearLayout
-        android:id="@+id/bodyBox"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="18dp"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1.05"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1.12"
             android:orientation="vertical">
 
             <TextView
@@ -29,24 +26,20 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="СЛЕД. ДЕНЬ"
                 android:textColor="#BFFFFFFF"
-                android:textSize="9.5sp"
+                android:textSize="10sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/pillTop"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:background="@drawable/bg_pill"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/pill_bg"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:paddingLeft="9dp"
-                android:paddingTop="3dp"
-                android:paddingRight="9dp"
-                android:paddingBottom="3dp"
-                android:text="1-Я ПАРА · 08:30–09:50"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
                 android:textColor="#FFFFFF"
                 android:textSize="10sp"
                 android:textStyle="bold" />
@@ -54,24 +47,21 @@
             <TextView
                 android:id="@+id/tt"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="8dp"
-                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:ellipsize="end"
-                android:maxLines="3"
-                android:text="Кураторский час"
+                android:maxLines="2"
                 android:textColor="#FFFFFF"
-                android:textSize="17sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <ProgressBar
                 android:id="@+id/prog"
-                style="?android:attr/progressBarStyleHorizontal"
+                style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="4dp"
+                android:layout_height="5dp"
                 android:layout_marginTop="6dp"
                 android:max="100"
-                android:progress="0"
                 android:progressDrawable="@drawable/prog_white" />
 
             <LinearLayout
@@ -85,44 +75,35 @@
                     android:id="@+id/rm"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill"
+                    android:background="@drawable/pill_bg"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:maxWidth="105dp"
-                    android:paddingLeft="8dp"
-                    android:paddingTop="3dp"
-                    android:paddingRight="8dp"
-                    android:paddingBottom="3dp"
-                    android:text="каб. 301"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="3dp"
                     android:textColor="#F1F5F9"
-                    android:textSize="10.5sp" />
+                    android:textSize="10sp" />
 
                 <TextView
                     android:id="@+id/dy"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:ellipsize="end"
                     android:gravity="end"
                     android:maxLines="1"
-                    android:text="В пятницу"
                     android:textColor="#CCFFFFFF"
-                    android:textSize="10.5sp" />
+                    android:textSize="10sp" />
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="10dp"
-            android:layout_weight="1.12"
-            android:background="@drawable/bg_right_box"
+            android:layout_weight="1.08"
+            android:background="@drawable/pill_bg"
             android:orientation="vertical"
-            android:paddingLeft="11dp"
-            android:paddingTop="9dp"
-            android:paddingRight="11dp"
-            android:paddingBottom="9dp">
+            android:padding="8dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -132,63 +113,133 @@
 
                 <TextView
                     android:id="@+id/endBadge"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill"
+                    android:layout_weight="1"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:paddingLeft="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingRight="8dp"
-                    android:paddingBottom="2dp"
-                    android:text="Домой в 14:50"
                     android:textColor="#FFFFFF"
-                    android:textSize="9.5sp"
+                    android:textSize="9sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/subBtn"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:layout_marginStart="6dp"
-                    android:background="@drawable/bg_pill"
+                    android:background="@drawable/pill_bg"
                     android:gravity="center"
-                    android:text="1"
                     android:textColor="#FFFFFF"
-                    android:textSize="9.5sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/n1t"
                 android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_marginTop="6dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-                <TextView android:id="@+id/n1s" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#B8FFFFFF" android:textSize="8.5sp" />
-                <TextView android:id="@+id/n1t" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView
+                android:id="@+id/n1s"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#B8FFFFFF"
+                android:textSize="9sp" />
 
-                <TextView android:id="@+id/n2s" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:ellipsize="end" android:maxLines="1" android:textColor="#B8FFFFFF" android:textSize="8.5sp" />
-                <TextView android:id="@+id/n2t" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView
+                android:id="@+id/n2t"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-                <TextView android:id="@+id/n3s" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:ellipsize="end" android:maxLines="1" android:textColor="#B8FFFFFF" android:textSize="8.5sp" />
-                <TextView android:id="@+id/n3t" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="#FFFFFF" android:textSize="11.5sp" android:textStyle="bold" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/n2s"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#B8FFFFFF"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/n3t"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/n3s"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#B8FFFFFF"
+                android:textSize="9sp" />
         </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="14dp"
-        android:layout_marginTop="6dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
         android:gravity="center"
         android:orientation="horizontal">
 
-        <ImageView android:id="@+id/dot_1" android:layout_width="14dp" android:layout_height="5dp" android:contentDescription="@null" android:src="@drawable/dot_active" />
-        <ImageView android:id="@+id/dot_2" android:layout_width="6dp" android:layout_height="5dp" android:layout_marginStart="5dp" android:contentDescription="@null" android:src="@drawable/dot_idle" />
-        <ImageView android:id="@+id/dot_3" android:layout_width="6dp" android:layout_height="5dp" android:layout_marginStart="5dp" android:contentDescription="@null" android:src="@drawable/dot_idle" />
-        <ImageView android:id="@+id/dot_4" android:layout_width="6dp" android:layout_height="5dp" android:layout_marginStart="5dp" android:contentDescription="@null" android:src="@drawable/dot_idle" />
-        <ImageView android:id="@+id/dot_5" android:layout_width="6dp" android:layout_height="5dp" android:layout_marginStart="5dp" android:contentDescription="@null" android:src="@drawable/dot_idle" />
+        <ImageView
+            android:id="@+id/dot_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="3dp"
+            android:contentDescription="@null"
+            android:src="@drawable/dot_idle" />
+
+        <ImageView
+            android:id="@+id/dot_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="3dp"
+            android:contentDescription="@null"
+            android:src="@drawable/dot_idle" />
+
+        <ImageView
+            android:id="@+id/dot_3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="3dp"
+            android:contentDescription="@null"
+            android:src="@drawable/dot_idle" />
+
+        <ImageView
+            android:id="@+id/dot_4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="3dp"
+            android:contentDescription="@null"
+            android:src="@drawable/dot_idle" />
+
+        <ImageView
+            android:id="@+id/dot_5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="3dp"
+            android:contentDescription="@null"
+            android:src="@drawable/dot_idle" />
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>
