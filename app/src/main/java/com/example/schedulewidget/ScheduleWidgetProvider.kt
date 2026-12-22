@@ -3,6 +3,7 @@ package com.example.schedulewidget
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
@@ -13,7 +14,7 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
         val time: String,
         val title: String,
         val room: String,
-        val subgroup: Int = 0 // 0 = обе, 1 = подгр. 1, 2 = подгр. 2
+        val subgroup: Int = 0
     )
 
     companion object {
@@ -60,12 +61,9 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
         fun updateAll(context: Context) {
             val mgr = AppWidgetManager.getInstance(context)
-            val ids = mgr.getAppWidgetIds(
-                android.content.ComponentName(context, ScheduleWidgetProvider::class.java)
-            )
+            val ids = mgr.getAppWidgetIds(ComponentName(context, ScheduleWidgetProvider::class.java))
             if (ids.isNotEmpty()) {
-                val provider = ScheduleWidgetProvider()
-                provider.onUpdate(context, mgr, ids)
+                ScheduleWidgetProvider().onUpdate(context, mgr, ids)
             }
         }
     }
@@ -90,7 +88,10 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
             views.setTextViewText(R.id.tv_day_badge, dayLabel)
             views.setTextViewText(R.id.tv_day_title, dayLabel)
-            views.setTextViewText(R.id.tv_status, "Подгр. $sub · ${safeIdx + 1}/${dayLessons.size.coerceAtLeast(1)}")
+            views.setTextViewText(
+                R.id.tv_status,
+                "Подгр. $sub · ${safeIdx + 1}/${dayLessons.size.coerceAtLeast(1)}"
+            )
 
             if (current != null) {
                 views.setTextViewText(R.id.tv_subject, current.title)
@@ -154,7 +155,12 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
                 })
             )
 
-            appWidgetManager.updateAppWidget(id, views)
+            try {
+                appWidgetManager.updateAppWidget(id, views)
+            } catch (_: Throwable) {
+                val fallback = RemoteViews(context.packageName, R.layout.widget_schedule)
+                appWidgetManager.updateAppWidget(id, fallback)
+            }
         }
     }
 
