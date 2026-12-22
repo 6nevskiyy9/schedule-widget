@@ -101,9 +101,14 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
         fun updateAll(context: Context) {
             val mgr = AppWidgetManager.getInstance(context)
-            val ids = mgr.getAppWidgetIds(ComponentName(context, ScheduleWidgetProvider::class.java))
+            val cn = ComponentName(context, ScheduleWidgetProvider::class.java)
+            val ids = mgr.getAppWidgetIds(cn)
             if (ids.isNotEmpty()) {
-                ScheduleWidgetProvider().onUpdate(context, mgr, ids)
+                val intent = Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).apply {
+                    component = cn
+                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+                }
+                context.sendBroadcast(intent)
             }
         }
     }
@@ -232,17 +237,17 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
                     views.setImageViewResource(dotIds[i], if (dayNum == selectedDay) R.drawable.dot_active else R.drawable.dot_idle)
                     views.setOnClickPendingIntent(
                         dotIds[i],
-                        broadcast(context, id * 100 + dayNum, Intent(context, ScheduleWidgetProvider::class.java).apply {
+                        broadcast(context, id * 1000 + dayNum, Intent(context, ScheduleWidgetProvider::class.java).apply {
                             action = ACTION_SET_DAY
                             putExtra(EXTRA_DAY, dayNum)
                         })
                     )
                 }
 
-                views.setOnClickPendingIntent(R.id.subBtn, broadcast(context, id * 100 + 13, Intent(context, ScheduleWidgetProvider::class.java).apply {
+                views.setOnClickPendingIntent(R.id.subBtn, broadcast(context, id * 1000 + 13, Intent(context, ScheduleWidgetProvider::class.java).apply {
                     action = ACTION_TOGGLE_SUB
                 }))
-                views.setOnClickPendingIntent(R.id.widget_root, broadcast(context, id * 100 + 14, Intent(context, ScheduleWidgetProvider::class.java).apply {
+                views.setOnClickPendingIntent(R.id.widget_root, broadcast(context, id * 1000 + 14, Intent(context, ScheduleWidgetProvider::class.java).apply {
                     action = ACTION_SYNC_TODAY
                 }))
 
@@ -255,22 +260,25 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        when (intent.action) {
-            ACTION_SET_DAY -> {
-                val day = intent.getIntExtra(EXTRA_DAY, 1).coerceIn(1, 5)
-                prefs.edit().putBoolean(KEY_MANUAL, true).putInt(KEY_DAY, day).apply()
-                updateAll(context)
+        try {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            when (intent.action) {
+                ACTION_SET_DAY -> {
+                    val day = intent.getIntExtra(EXTRA_DAY, 1).coerceIn(1, 5)
+                    prefs.edit().putBoolean(KEY_MANUAL, true).putInt(KEY_DAY, day).apply()
+                    updateAll(context)
+                }
+                ACTION_TOGGLE_SUB -> {
+                    val cur = if (prefs.getInt(KEY_SUB, 1) == 2) 2 else 1
+                    prefs.edit().putInt(KEY_SUB, if (cur == 1) 2 else 1).apply()
+                    updateAll(context)
+                }
+                ACTION_SYNC_TODAY -> {
+                    prefs.edit().putBoolean(KEY_MANUAL, false).apply()
+                    updateAll(context)
+                }
             }
-            ACTION_TOGGLE_SUB -> {
-                val cur = if (prefs.getInt(KEY_SUB, 1) == 2) 2 else 1
-                prefs.edit().putInt(KEY_SUB, if (cur == 1) 2 else 1).apply()
-                updateAll(context)
-            }
-            ACTION_SYNC_TODAY -> {
-                prefs.edit().putBoolean(KEY_MANUAL, false).apply()
-                updateAll(context)
-            }
+        } catch (_: Throwable) {
         }
     }
 
