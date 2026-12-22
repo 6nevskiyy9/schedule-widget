@@ -17,7 +17,6 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <!-- Левая карточка -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -113,7 +112,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Правая карточка -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -180,7 +178,6 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Точки дней по центру без кнопок < > -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="14dp"
