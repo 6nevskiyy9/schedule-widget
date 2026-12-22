@@ -48,13 +48,13 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
         private val DATA: Map<Int, List<Lesson>> = mapOf(
             1 to listOf(
                 Lesson(1, "Кураторский час", "каб. 301", "08:30", "09:50"),
-                Lesson(2, "Экономика организации ДФК", "каб. 216", "10:00", "11:20"),
+                Lesson(2, "Экономика орг. ДФК", "каб. 216", "10:00", "11:20"),
                 Lesson(3, "Информатика ДФК", "каб. 306", "11:40", "13:00")
             ),
             2 to listOf(
                 Lesson(2, "История", "каб. 301", "10:00", "11:20"),
                 Lesson(3, "Русский язык ДИФ ЗАЧЕТ", "каб. 321", "11:40", "13:00"),
-                Lesson(4, "Физическая культура", "с/з", "13:30", "14:50")
+                Lesson(4, "Физ-ра", "с/з", "13:30", "14:50")
             ),
             3 to listOf(
                 Lesson(3, "Математика ДФК", "каб. 319", "11:40", "13:00"),
@@ -64,10 +64,10 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
             4 to listOf(
                 Lesson(3, "Биология", "каб. 214", "11:40", "13:00"),
                 Lesson(4, "Обществознание ДФК", "каб. 301", "13:30", "14:50"),
-                Lesson(5, "Физическая культура ДФК", "с/з", "15:00", "16:20")
+                Lesson(5, "Физ-ра ДФК", "с/з", "15:00", "16:20")
             ),
             5 to listOf(
-                Lesson(3, "ДФК Ин язык", "каб. 318", "11:40", "13:00", r2 = "каб. 315", sub = true),
+                Lesson(3, "Ин. яз. ДФК", "каб. 318", "11:40", "13:00", r2 = "каб. 315", sub = true),
                 Lesson(4, "История ДФК", "каб. 301", "13:30", "14:50"),
                 Lesson(5, "Биология ДФК", "каб. 214", "15:00", "16:20")
             )
@@ -207,7 +207,6 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.dy, dayTxt)
                 views.setTextViewText(R.id.endBadge, "Домой в ${dayAll.last().b}")
                 views.setProgressBar(R.id.prog, 100, pct, false)
-                views.setInt(R.id.prog, "setProgressDrawable", if (accent) R.drawable.prog_yellow else R.drawable.prog_white)
 
                 views.setViewVisibility(R.id.subBtn, if (hasSub) View.VISIBLE else View.GONE)
                 views.setTextViewText(R.id.subBtn, sub.toString())
@@ -248,32 +247,30 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
                 appWidgetManager.updateAppWidget(id, views)
             } catch (_: Throwable) {
-                // Не затираем уже собранный RemoteViews пустым макетом
             }
         }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-        try {
-            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            when (intent.action) {
-                ACTION_SET_DAY -> {
-                    val day = intent.getIntExtra(EXTRA_DAY, 1).coerceIn(1, 5)
-                    prefs.edit().putBoolean(KEY_MANUAL, true).putInt(KEY_DAY, day).apply()
-                    updateAll(context)
-                }
-                ACTION_TOGGLE_SUB -> {
-                    val cur = if (prefs.getInt(KEY_SUB, 1) == 2) 2 else 1
-                    prefs.edit().putInt(KEY_SUB, if (cur == 1) 2 else 1).apply()
-                    updateAll(context)
-                }
-                ACTION_SYNC_TODAY -> {
-                    prefs.edit().putBoolean(KEY_MANUAL, false).apply()
-                    updateAll(context)
-                }
+        when (intent.action) {
+            ACTION_SET_DAY -> {
+                val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                val day = intent.getIntExtra(EXTRA_DAY, 1).coerceIn(1, 5)
+                prefs.edit().putBoolean(KEY_MANUAL, true).putInt(KEY_DAY, day).apply()
+                updateAll(context)
             }
-        } catch (_: Throwable) {
+            ACTION_TOGGLE_SUB -> {
+                val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                val cur = if (prefs.getInt(KEY_SUB, 1) == 2) 2 else 1
+                prefs.edit().putInt(KEY_SUB, if (cur == 1) 2 else 1).apply()
+                updateAll(context)
+            }
+            ACTION_SYNC_TODAY -> {
+                val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                prefs.edit().putBoolean(KEY_MANUAL, false).apply()
+                updateAll(context)
+            }
+            else -> super.onReceive(context, intent)
         }
     }
 
